@@ -1,13 +1,14 @@
-import './App.css'
-import "./i18n";
-function App() {
-  const [count, setCount] = useState(0)
 
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Navbar from "./components/Navbar";
+
+export default function App() {
   return (
-    <>
+      <BrowserRouter>
+        <Navbar />
 
-    </>
-  )
+        <Routes>
+        </Routes>
+      </BrowserRouter>
+  );
 }
-
-export default App

@@ -2,42 +2,76 @@ import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 
 const resources = {
-    ar: {
-        translation: {
-            home: "الرئيسية",
-            nominate: "الترشيح",
-            feedback: "الفيدباك",
-            opinion: "توقع رأيه",
-            invitation: "الدعوة الجاهزة",
-            startNomination: "ابدأ الترشيح",
-            heroTitle: "إنت جربت...",
-            heroSubtitle: "مين لازم يجرب بعدك؟",
-            description: "اختار شخص بتعرفه، وخليه يكتشف إذا فعلاً..."
-        }
-    },
-
     en: {
         translation: {
-            home: "Home",
-            nominate: "Nominate",
-            feedback: "Feedback",
-            opinion: "Predict Their Opinion",
-            invitation: "Ready Invitation",
-            startNomination: "Start Nomination",
-            heroTitle: "You've Tried It...",
-            heroSubtitle: "Who Should Try It Next?",
-            description: "Choose someone you know and let them discover..."
-        }
-    }
+            navbar: {
+                nomination: "Nomination",
+                feedback: "Feedback",
+                start: "Start a Nomination",
+                explore: "Explore FRIZER",
+                tagline: "Try it. Nominate someone.",
+                home: "Home",
+                close: "Close menu",
+                open: "Open menu",
+                language: "Change language",
+            },
+            home: {
+                title: "A Bite Worth Sharing",
+                description:
+                    "Try something delicious and nominate someone who deserves to experience it next.",
+                button: "Start a Nomination",
+            },
+            nomination: {
+                title: "Make Your Nomination",
+                description: "Choose someone who should try the next delicious bite.",
+            },
+            feedback: {
+                title: "We Love Your Feedback",
+                description: "Tell us about your experience with FRIZER.",
+            },
+        },
+    },
+
+    ar: {
+        translation: {
+            navbar: {
+                nomination: "الترشيح",
+                feedback: "فيدباك",
+                start: "ابدأ الترشيح",
+                explore: "اكتشف FRIZER",
+                tagline: "جرّبها، ورشّح شخصًا.",
+                home: "الرئيسية",
+                close: "إغلاق القائمة",
+                open: "فتح القائمة",
+                language: "تغيير اللغة",
+            },
+            home: {
+                title: "لقمة تستحق المشاركة",
+                description:
+                    "جرّب شيئًا لذيذًا ورشّح شخصًا يستحق تجربته بعدك.",
+                button: "ابدأ الترشيح",
+            },
+            nomination: {
+                title: "ابدأ ترشيحك",
+                description: "اختَر شخصًا يستحق تجربة اللقمة القادمة.",
+            },
+            feedback: {
+                title: "رأيك يهمنا",
+                description: "شاركنا تجربتك مع FRIZER.",
+            },
+        },
+    },
 };
+
+const savedLanguage = localStorage.getItem("frizer-language") || "en";
 
 i18n.use(initReactI18next).init({
     resources,
-    lng: "ar",
-    fallbackLng: "ar",
+    lng: savedLanguage,
+    fallbackLng: "en",
     interpolation: {
-        escapeValue: false
-    }
+        escapeValue: false,
+    },
 });
 
 export default i18n;
