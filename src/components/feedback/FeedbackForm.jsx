@@ -7,7 +7,7 @@ import {useNomination} from "../../context/NominationContext";
 export default function FeedbackForm() {
   const { data, update } = useNomination();
   const navigate = useNavigate();
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const [hover, setHover] = useState(0);
 
   const rated = data.rating > 0;
@@ -90,7 +90,7 @@ export default function FeedbackForm() {
           className="btn-pop mt-8 w-full gap-3 px-10 py-4 text-xl sm:w-auto"
         >
           {t.feedback.submit}
-          <i className="bi bi-arrow-right" aria-hidden="true"/>
+          <i className={lang==="ar"?"bi bi-arrow-left":"bi bi-arrow-right"} aria-hidden="true"/>
         </button>
       </form>
     </StepShell>
