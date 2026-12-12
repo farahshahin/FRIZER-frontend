@@ -48,7 +48,7 @@ export default function FeedbackForm() {
               onMouseEnter={() => setHover(n)}
               className="rounded-full p-1.5 transition-transform hover:scale-110 active:scale-95 focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-primary/25"
             >
-              <i aria-hidden="true" className={"bi "+(n<=lit?"bi-star-fill":"bi-star")+" flow-star "+(n<=lit?"lit":"")}/>
+              <svg aria-hidden="true" className={"flow-star "+(n<=lit?"lit":"")} width="1em" height="1em" viewBox="0 0 24 24" fill={n<=lit?"currentColor":"none"} stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="m12 3 2.8 5.7 6.3.9-4.55 4.44 1.07 6.27L12 17.35l-5.62 2.96 1.07-6.27L2.9 9.6l6.3-.9L12 3Z"/></svg>
             </button>
           ))}
         </div>
